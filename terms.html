@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms &amp; Conditions — Laundrive</title>
+  <meta name="description" content="Laundrive Terms & Conditions — the rules and agreements governing use of the Laundrive platform for customers and couriers." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Design tokens ──────────────────────────────────────────────────── */
+    :root {
+      color-scheme: dark;
+      --primary:       #0A84FF;
+      --bg:            #0D0D0F;
+      --bg-card:       #16161A;
+      --bg-card-hover: #1E1E24;
+      --border:        rgba(255,255,255,0.08);
+      --text:          #F2F2F7;
+      --text-muted:    #8E8E9A;
+      --text-sub:      #636370;
+      --radius:        16px;
+      --transition:    0.2s ease;
+      --font:          'Inter', system-ui, sans-serif;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        color-scheme: light;
+        --bg:            #F5F5F7;
+        --bg-card:       #FFFFFF;
+        --bg-card-hover: #F0F0F5;
+        --border:        rgba(0,0,0,0.08);
+        --text:          #1D1D1F;
+        --text-muted:    #6E6E73;
+        --text-sub:      #9E9EA6;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.7;
+    }
+
+    /* ── Nav ──────────────────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: color-mix(in srgb, var(--bg) 80%, transparent);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 max(24px, calc((100% - 1100px) / 2));
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 24px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+    .nav-logo-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 8px;
+      transition: color var(--transition), background var(--transition);
+    }
+    .nav-links a:hover { color: var(--text); background: var(--bg-card-hover); }
+    .nav-links a[aria-current="page"] { color: var(--primary); background: color-mix(in srgb, var(--primary) 12%, transparent); }
+
+    /* ── Layout ───────────────────────────────────────────────────────── */
+    .page-wrap {
+      display: grid;
+      grid-template-columns: 1fr min(720px, 100%) 1fr;
+      padding: clamp(48px, 8vw, 96px) 24px;
+      flex: 1;
+    }
+    .page-wrap > * { grid-column: 2; }
+
+    /* ── Header ───────────────────────────────────────────────────────── */
+    .doc-header {
+      margin-bottom: 48px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+    .doc-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: color-mix(in srgb, var(--primary) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+    .doc-header h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    .doc-meta {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .doc-meta span {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ── Table of contents ────────────────────────────────────────────── */
+    .toc {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 48px;
+    }
+    .toc h2 {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+    .toc ol {
+      padding-left: 0;
+      list-style: none;
+      counter-reset: toc-counter;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .toc li { counter-increment: toc-counter; }
+    .toc a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding: 5px 0;
+      transition: color var(--transition);
+    }
+    .toc a::before {
+      content: counter(toc-counter, decimal-leading-zero);
+      color: var(--text-sub);
+      font-size: 0.75rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    .toc a:hover { color: var(--primary); }
+
+    /* ── Content ──────────────────────────────────────────────────────── */
+    .doc-content { display: flex; flex-direction: column; gap: 48px; }
+    .doc-section { scroll-margin-top: 88px; }
+    .doc-section h2 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-num {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--primary) 15%, transparent);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .doc-section p { color: var(--text-muted); margin-bottom: 12px; }
+    .doc-section p:last-child { margin-bottom: 0; }
+    .doc-section ul, .doc-section ol {
+      color: var(--text-muted);
+      padding-left: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .doc-section li {
+      padding-left: 20px;
+      position: relative;
+    }
+    .doc-section ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.65em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+    .doc-section strong { color: var(--text); font-weight: 600; }
+
+    .highlight-box {
+      background: color-mix(in srgb, var(--primary) 8%, transparent);
+      border: 1px solid color-mix(in srgb, var(--primary) 20%, transparent);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-top: 8px;
+    }
+    .highlight-box p { color: var(--text-muted); margin: 0; font-size: 0.9rem; }
+
+    .warning-box {
+      background: color-mix(in srgb, #FF9F0A 8%, transparent);
+      border: 1px solid color-mix(in srgb, #FF9F0A 25%, transparent);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-top: 8px;
+    }
+    .warning-box p { color: var(--text-muted); margin: 0; font-size: 0.9rem; }
+
+    /* ── Contact card ─────────────────────────────────────────────────── */
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-top: 48px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .contact-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: color-mix(in srgb, var(--primary) 15%, transparent);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+    .contact-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 6px; }
+    .contact-card p { color: var(--text-muted); font-size: 0.875rem; }
+    .contact-card a { color: var(--primary); text-decoration: none; font-weight: 500; }
+    .contact-card a:hover { text-decoration: underline; }
+
+    /* ── Footer ───────────────────────────────────────────────────────── */
+    footer {
+      padding: 28px max(24px, calc((100% - 1100px) / 2));
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer p { color: var(--text-muted); font-size: 0.8rem; }
+    footer a { color: var(--text-muted); text-decoration: none; font-size: 0.8rem; }
+    footer a:hover { color: var(--primary); }
+  </style>
+</head>
+<body>
+
+  <nav aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo" aria-label="Laundrive home">
+        <div class="nav-logo-mark" aria-hidden="true">🌊</div>
+        Laundrive
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="/">Legal</a></li>
+        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="terms.html" aria-current="page">Terms &amp; Conditions</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <div class="page-wrap">
+
+      <header class="doc-header">
+        <div class="doc-badge">📋 Terms &amp; Conditions</div>
+        <h1>Terms &amp; Conditions</h1>
+        <div class="doc-meta">
+          <span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Effective: June 23, 2025
+          </span>
+          <span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Last updated: June 23, 2026
+          </span>
+        </div>
+      </header>
+
+      <nav class="toc" aria-label="Table of contents">
+        <h2>Table of Contents</h2>
+        <ol>
+          <li><a href="#acceptance">Acceptance of Terms</a></li>
+          <li><a href="#services">Description of Services</a></li>
+          <li><a href="#accounts">User Accounts</a></li>
+          <li><a href="#customer-terms">Customer Terms</a></li>
+          <li><a href="#courier-terms">Courier Partner Terms</a></li>
+          <li><a href="#payments">Payments &amp; Fees</a></li>
+          <li><a href="#prohibited">Prohibited Conduct</a></li>
+          <li><a href="#ip">Intellectual Property</a></li>
+          <li><a href="#liability">Limitation of Liability</a></li>
+          <li><a href="#termination">Termination</a></li>
+          <li><a href="#governing-law">Governing Law</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ol>
+      </nav>
+
+      <div class="doc-content" role="main">
+
+        <div class="highlight-box">
+          <p>Please read these Terms &amp; Conditions carefully before using the Laundrive platform. By creating an account or using our services, you agree to be bound by these terms. If you do not agree, please do not use our services.</p>
+        </div>
+
+        <section class="doc-section" id="acceptance" aria-labelledby="h-accept">
+          <h2 id="h-accept"><span class="section-num" aria-hidden="true">01</span> Acceptance of Terms</h2>
+          <p>These Terms &amp; Conditions ("Terms") constitute a legally binding agreement between you ("User") and <strong>Laundrive</strong> ("Company", "we", "us", or "our"). By downloading, installing, or using the Laundrive mobile applications or any related services, you agree to these Terms in their entirety.</p>
+          <p>We reserve the right to modify these Terms at any time. Continued use of our services after changes are published constitutes acceptance of the updated Terms.</p>
+        </section>
+
+        <section class="doc-section" id="services" aria-labelledby="h-services">
+          <h2 id="h-services"><span class="section-num" aria-hidden="true">02</span> Description of Services</h2>
+          <p>Laundrive operates a technology platform that connects customers who need laundry services with independent courier partners who collect, transport, and return laundry items. Laundrive provides:</p>
+          <ul>
+            <li>A mobile application for customers to book laundry pickup and delivery</li>
+            <li>A mobile application for courier partners to accept and manage orders</li>
+            <li>A platform for payment processing between customers and couriers</li>
+            <li>Real-time order tracking and in-app communication features</li>
+          </ul>
+          <p>Laundrive is a technology intermediary. The actual laundry processing services may be performed by third-party laundry facilities. Laundrive is not responsible for the quality of laundry processing performed by these facilities.</p>
+        </section>
+
+        <section class="doc-section" id="accounts" aria-labelledby="h-accounts">
+          <h2 id="h-accounts"><span class="section-num" aria-hidden="true">03</span> User Accounts</h2>
+          <p>To use Laundrive services, you must:</p>
+          <ul>
+            <li>Be at least 18 years of age</li>
+            <li>Provide accurate, current, and complete registration information</li>
+            <li>Maintain the security of your account credentials</li>
+            <li>Promptly notify us of any unauthorised use of your account</li>
+            <li>Not share your account with third parties</li>
+          </ul>
+          <p>You are responsible for all activities that occur under your account. Laundrive reserves the right to suspend or terminate accounts that violate these Terms or that we believe have been compromised.</p>
+        </section>
+
+        <section class="doc-section" id="customer-terms" aria-labelledby="h-customer">
+          <h2 id="h-customer"><span class="section-num" aria-hidden="true">04</span> Customer Terms</h2>
+          <p>As a Laundrive customer, you agree to:</p>
+          <ul>
+            <li>Provide accurate pickup and delivery addresses and contact information</li>
+            <li>Ensure that items submitted for laundering are suitable for the service</li>
+            <li>Not include items that are prohibited (e.g. hazardous materials, items with extreme staining requiring specialist treatment)</li>
+            <li>Be present or make reasonable arrangements for pickup and delivery</li>
+            <li>Pay for all services ordered through the platform</li>
+            <li>Treat courier partners with respect and professionalism</li>
+          </ul>
+          <p>Laundrive is not liable for items that are lost, damaged, or delayed due to circumstances beyond our control, including natural disasters, third-party facility errors, or inaccurate information provided by the customer.</p>
+        </section>
+
+        <section class="doc-section" id="courier-terms" aria-labelledby="h-courier">
+          <h2 id="h-courier"><span class="section-num" aria-hidden="true">05</span> Courier Partner Terms</h2>
+          <p>Courier partners are independent contractors, not employees of Laundrive. As a courier partner, you agree to:</p>
+          <ul>
+            <li>Maintain a valid driver's licence and appropriate vehicle insurance</li>
+            <li>Handle all customer laundry items with care and professionalism</li>
+            <li>Complete accepted orders in a timely manner</li>
+            <li>Not tamper with, misappropriate, or fail to deliver customer items</li>
+            <li>Maintain a minimum service rating as specified in the Courier Partner Agreement</li>
+            <li>Comply with all applicable laws and regulations</li>
+          </ul>
+          <p>Laundrive reserves the right to remove courier partners from the platform for poor performance, violations of these Terms, or conduct that damages the reputation or safety of the Laundrive community.</p>
+        </section>
+
+        <section class="doc-section" id="payments" aria-labelledby="h-payments">
+          <h2 id="h-payments"><span class="section-num" aria-hidden="true">06</span> Payments &amp; Fees</h2>
+          <p>All payments are processed through Laundrive's secure payment infrastructure. By using our services, you agree to:</p>
+          <ul>
+            <li>Pay the fees displayed at the time of booking, which include service fees and applicable taxes</li>
+            <li>Authorise Laundrive to charge your designated payment method</li>
+            <li>Our refund policy: Refunds may be issued at Laundrive's discretion in cases of confirmed service failures</li>
+          </ul>
+          <div class="warning-box">
+            <p>⚠️ <strong>No cash transactions</strong> are permitted between customers and courier partners. All payments must be processed through the Laundrive platform.</p>
+          </div>
+        </section>
+
+        <section class="doc-section" id="prohibited" aria-labelledby="h-prohibited">
+          <h2 id="h-prohibited"><span class="section-num" aria-hidden="true">07</span> Prohibited Conduct</h2>
+          <p>You may not use the Laundrive platform to:</p>
+          <ul>
+            <li>Violate any applicable laws or regulations</li>
+            <li>Impersonate any person or entity or misrepresent your affiliation</li>
+            <li>Submit false, fraudulent, or misleading information</li>
+            <li>Transmit harmful, offensive, or illegal content</li>
+            <li>Attempt to reverse engineer, decompile, or interfere with the platform</li>
+            <li>Use the platform for any commercial purpose not authorised by Laundrive</li>
+            <li>Engage in abusive, threatening, or harassing behaviour toward other users</li>
+            <li>Circumvent or manipulate our fee structure</li>
+          </ul>
+          <p>Violations may result in immediate account suspension and legal action where appropriate.</p>
+        </section>
+
+        <section class="doc-section" id="ip" aria-labelledby="h-ip">
+          <h2 id="h-ip"><span class="section-num" aria-hidden="true">08</span> Intellectual Property</h2>
+          <p>All content, features, and functionality of the Laundrive platform — including but not limited to text, graphics, logos, icons, images, and software — are the exclusive property of Laundrive and are protected by applicable intellectual property laws.</p>
+          <p>You are granted a limited, non-exclusive, non-transferable licence to use the Laundrive app solely for its intended purpose. You may not copy, modify, distribute, or create derivative works without our express written permission.</p>
+        </section>
+
+        <section class="doc-section" id="liability" aria-labelledby="h-liability">
+          <h2 id="h-liability"><span class="section-num" aria-hidden="true">09</span> Limitation of Liability</h2>
+          <p>To the maximum extent permitted by applicable law, Laundrive shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of the platform, including but not limited to loss of data, loss of revenue, or loss of goodwill.</p>
+          <p>Our total liability for any claim arising out of or relating to these Terms shall not exceed the amount you paid to Laundrive in the 30 days preceding the event giving rise to the claim.</p>
+          <p>The platform is provided "as is" and "as available" without warranties of any kind, whether express or implied, including implied warranties of merchantability, fitness for a particular purpose, or non-infringement.</p>
+        </section>
+
+        <section class="doc-section" id="termination" aria-labelledby="h-termination">
+          <h2 id="h-termination"><span class="section-num" aria-hidden="true">10</span> Termination</h2>
+          <p>Either party may terminate the user relationship at any time. You may delete your account through the app settings. Laundrive may suspend or terminate your access immediately, without notice, for:</p>
+          <ul>
+            <li>Violations of these Terms</li>
+            <li>Fraudulent or illegal activity</li>
+            <li>Behaviour harmful to other users, couriers, or Laundrive</li>
+            <li>Prolonged inactivity</li>
+          </ul>
+          <p>Upon termination, your licence to use the platform is revoked. Sections that by their nature should survive termination (including payment obligations, intellectual property, and liability limitations) shall survive.</p>
+        </section>
+
+        <section class="doc-section" id="governing-law" aria-labelledby="h-law">
+          <h2 id="h-law"><span class="section-num" aria-hidden="true">11</span> Governing Law</h2>
+          <p>These Terms shall be governed by and construed in accordance with the laws of the jurisdiction in which Laundrive is incorporated, without regard to its conflict of law provisions. Any disputes arising from these Terms shall be resolved through good-faith negotiation, or if necessary, through binding arbitration or the courts of the applicable jurisdiction.</p>
+        </section>
+
+        <section class="doc-section" id="contact" aria-labelledby="h-contact">
+          <h2 id="h-contact"><span class="section-num" aria-hidden="true">12</span> Contact Us</h2>
+          <p>If you have questions, concerns, or disputes regarding these Terms, please reach out to us:</p>
+        </section>
+
+        <div class="contact-card" role="complementary" aria-label="Contact information">
+          <div class="contact-icon" aria-hidden="true">✉️</div>
+          <div>
+            <h3>Laundrive Legal Team</h3>
+            <p>Email: <a href="mailto:legal@laundrive.app">legal@laundrive.app</a></p>
+            <p style="margin-top:6px;">For general support: <a href="mailto:support@laundrive.app">support@laundrive.app</a></p>
+          </div>
+        </div>
+
+      </div><!-- /.doc-content -->
+    </div><!-- /.page-wrap -->
+  </main>
+
+  <footer>
+    <p>&copy; <span id="yr"></span> Laundrive. All rights reserved.</p>
+    <div>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      &nbsp;·&nbsp;
+      <a href="terms.html">Terms &amp; Conditions</a>
+    </div>
+  </footer>
+
+  <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>
